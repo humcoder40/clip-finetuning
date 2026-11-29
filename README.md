@@ -1,7 +1,7 @@
 ﻿# Assignment 4: CLIP Fine Tuning and LoRA
 
-**Name:** Humayun Naseem  
-**Roll no:** BSCS-23002
+Name: Humayun Naseem  
+Roll no: BSCS-23002
 
 ## About
 
@@ -19,11 +19,11 @@ For an extra check we made our own frozen Flickr30k eval set with 1200 pairs and
 
 ## What we did
 
-We loaded `openai/clip-vit-base-patch32`. We wrote the symmetric contrastive loss ourselves instead of using the built in CLIP loss. Then we ran three main setups:
+We loaded openai/clip-vit-base-patch32. We wrote the symmetric contrastive loss ourselves instead of using the built in CLIP loss. Then we ran three main setups:
 
-- **Baseline** — original CLIP with no training
-- **Full fine tuning** — all weights trainable
-- **LoRA** — only adapter weights trainable (rank 8)
+- Baseline: original CLIP with no training
+- Full fine tuning: all weights trainable
+- LoRA: only adapter weights trainable (rank 8)
 
 We trained on the Flickr8k train split and picked the best method using validation and the held out Flickr8k test set. After that we also measured the same Flickr30k set before and after LoRA.
 
@@ -35,7 +35,7 @@ Baseline is needed so we know the starting point. Full fine tuning is the normal
 
 ## Results
 
-On the held out Flickr8k test set LoRA was the best:
+On the held out Flickr8k test set LoRA was the best.
 
 | Method | I2T R@1 | T2I R@1 |
 | --- | --- | --- |
@@ -65,19 +65,19 @@ We chose full data LoRA as the final method. It gave the best recall on the held
 
 ```text
 CLIP-Fine-Tuning-Assignment/
-├── README.md
-├── CLIP_Full_vs_LoRA.ipynb
-├── reports/report.pdf
-├── results/comparison.csv
-├── results/plots/
-├── checkpoints/
-├── archive/          # teacher Flickr8k data (local)
-└── eval_flickr30k/   # my frozen eval set (local)
+  README.md
+  CLIP_Full_vs_LoRA.ipynb
+  reports/report.pdf
+  results/comparison.csv
+  results/plots/
+  checkpoints/
+  archive/            (teacher Flickr8k data, local only)
+  eval_flickr30k/     (my frozen eval set, local only)
 ```
 
 ## How to run
 
-1. Open `CLIP_Full_vs_LoRA.ipynb` in this folder
+1. Open CLIP_Full_vs_LoRA.ipynb in this folder
 2. Run all cells from top to bottom
 3. A GPU is needed for normal speed
 
@@ -85,14 +85,14 @@ The notebook fills the comparison table and writes results and plots.
 
 ## Outputs
 
-- `results/comparison.csv` — main metric table
-- `results/plots/` — the five required plots
-- `reports/report.pdf` — written report with answers to the notebook questions
-- `checkpoints/clip_lora/` — winning LoRA adapter configs
-- `checkpoints/full_finetuned/` — full fine tune configs
+- results/comparison.csv: main metric table
+- results/plots/: the five required plots
+- reports/report.pdf: written report with answers to the notebook questions
+- checkpoints/clip_lora/: winning LoRA adapter configs
+- checkpoints/full_finetuned/: full fine tune configs
 
 ## Checkpoints
 
 Weight files are too big for GitHub so they are on Drive.
 
-[Google Drive checkpoints](https://drive.google.com/file/d/1SbrcOxtNz51BQFI490lIwP4qVzV3_i90/view?usp=sharing)
+https://drive.google.com/file/d/1SbrcOxtNz51BQFI490lIwP4qVzV3_i90/view?usp=sharing
