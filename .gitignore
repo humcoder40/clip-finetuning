@@ -1,0 +1,55 @@
+# Datasets (too large for GitHub; keep local / Drive)
+archive/
+eval_flickr30k/
+
+# Model weights (on Google Drive; link is in the report)
+checkpoints/**/*.safetensors
+checkpoints/**/*.bin
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.ckpt
+checkpoints/**/*.h5
+checkpoints/**/*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Keep checkpoint readme / tiny config text if present
+!checkpoints/README.txt
+!checkpoints/**/README.md
+!checkpoints/**/adapter_config.json
+!checkpoints/**/config.json
+!checkpoints/**/processor_config.json
+!checkpoints/**/tokenizer_config.json
+!checkpoints/**/tokenizer.json
+
+# Python / Jupyter junk
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temp / helper scripts / personal junk
+_*.py
+*.tmp
+*.log
+WhatsApp Image*
+*.zip
+
+# Word lock files
+~$*
